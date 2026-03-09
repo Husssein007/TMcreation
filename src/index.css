@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 15% 97%;
+    --foreground: 30 10% 8%;
+
+    --card: 30 20% 95%;
+    --card-foreground: 30 10% 8%;
+
+    --popover: 30 15% 97%;
+    --popover-foreground: 30 10% 8%;
+
+    --primary: 30 10% 8%;
+    --primary-foreground: 30 15% 97%;
+
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 30 10% 93%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 38 65% 52%;
+    --accent-foreground: 30 15% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 38 65% 52%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 30 10% 8%;
+    --sidebar-foreground: 30 15% 90%;
+    --sidebar-primary: 38 65% 52%;
+    --sidebar-primary-foreground: 30 15% 97%;
+    --sidebar-accent: 30 10% 15%;
+    --sidebar-accent-foreground: 30 15% 90%;
+    --sidebar-border: 30 10% 20%;
+    --sidebar-ring: 38 65% 52%;
+
+    /* Custom fashion tokens */
+    --gold: 38 65% 52%;
+    --gold-light: 38 60% 70%;
+    --gold-dark: 38 70% 35%;
+    --noir: 30 10% 8%;
+    --ivory: 30 15% 97%;
+    --cream: 30 20% 93%;
+    --warm-gray: 30 8% 55%;
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Outfit', sans-serif;
+
+    --shadow-luxury: 0 20px 60px -15px hsl(30 10% 8% / 0.15);
+    --shadow-card: 0 4px 20px -4px hsl(30 10% 8% / 0.08);
+    --shadow-hover: 0 12px 40px -8px hsl(30 10% 8% / 0.12);
+  }
+
+  .dark {
+    --background: 30 10% 6%;
+    --foreground: 30 15% 93%;
+    --card: 30 10% 10%;
+    --card-foreground: 30 15% 93%;
+    --popover: 30 10% 8%;
+    --popover-foreground: 30 15% 93%;
+    --primary: 30 15% 93%;
+    --primary-foreground: 30 10% 6%;
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 30 15% 90%;
+    --muted: 30 10% 15%;
+    --muted-foreground: 30 8% 55%;
+    --accent: 38 65% 52%;
+    --accent-foreground: 30 15% 97%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 10% 18%;
+    --input: 30 10% 18%;
+    --ring: 38 65% 52%;
+    --sidebar-background: 30 10% 5%;
+    --sidebar-foreground: 30 15% 90%;
+    --sidebar-primary: 38 65% 52%;
+    --sidebar-primary-foreground: 30 15% 97%;
+    --sidebar-accent: 30 10% 12%;
+    --sidebar-accent-foreground: 30 15% 90%;
+    --sidebar-border: 30 10% 15%;
+    --sidebar-ring: 38 65% 52%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Minimum touch targets for mobile */
+  a, button {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Override for inline text links */
+  p a, span a, li a {
+    min-height: unset;
+    min-width: unset;
+    display: inline;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+  .bg-noir {
+    background-color: hsl(var(--noir));
+  }
+  .text-noir {
+    color: hsl(var(--noir));
+  }
+  .bg-ivory {
+    background-color: hsl(var(--ivory));
+  }
+  .text-ivory {
+    color: hsl(var(--ivory));
+  }
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-hover-luxury {
+    box-shadow: var(--shadow-hover);
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Line reveal for headings */
+  .line-reveal {
+    clip-path: inset(0 100% 0 0);
+    animation: line-reveal 0.8s ease-out forwards;
+  }
+
+  @keyframes line-reveal {
+    to {
+      clip-path: inset(0 0% 0 0);
+    }
+  }
+
+  /* Magnetic hover base */
+  .magnetic-hover {
+    transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  /* Shimmer button effect */
+  .shimmer-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--gold) / 0.15),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+  .shimmer-btn:hover::before {
+    left: 100%;
+  }
+
+  /* Underline slide-in for links */
+  .underline-slide {
+    position: relative;
+  }
+  .underline-slide::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: hsl(var(--gold));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .underline-slide:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: hsl(var(--noir) / 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--ivory) / 0.08);
+  }
+
+  /* Pulsing glow ring */
+  .glow-ring {
+    box-shadow: 0 0 0 0 hsl(var(--gold) / 0.4);
+    animation: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--gold) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 12px hsl(var(--gold) / 0);
+    }
+  }
+}

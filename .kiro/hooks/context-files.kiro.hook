@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "name": "context files",
+  "description": "/md folder for context",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "context files or .md files should be under /md also make sure /md is on .gitignore"
+  },
+  "workspaceFolderName": "chic-collections",
+  "shortName": "context-files"
+}
