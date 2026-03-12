@@ -1,7 +1,7 @@
 import { Navigate, Outlet, Link, useLocation } from "react-router-dom";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { Home, Layers, LogOut, ChevronLeft, Star } from "lucide-react";
-import tmLogo from "@/assets/tm-logo.png";
+import logoGreen from "@/assets/logos/tm-logo-green.png";
 
 const navItems = [
   { label: "Home Page", path: "/admin/home", icon: Home },
@@ -24,7 +24,11 @@ const AdminLayout = () => {
         {/* Logo */}
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-3">
-            <img src={tmLogo} alt="TM" className="w-9 h-9 rounded-full" />
+            <img 
+              src={logoGreen} 
+              alt="TM" 
+              className="h-9 w-9 rounded-full object-cover transition-transform duration-300 hover:scale-110 shadow-md" 
+            />
             <div>
               <p className="font-display text-base text-foreground">TM Creation</p>
               <p className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">Admin Portal</p>

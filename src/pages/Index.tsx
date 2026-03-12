@@ -7,7 +7,8 @@ import heroBanner from "@/assets/hero-banner.jpg";
 import collectionRamadan from "@/assets/collection-ramadan.jpg";
 import collectionAmazigh from "@/assets/collection-amazigh.jpg";
 import atelierImg from "@/assets/about-atelier.jpg";
-import tmLogo from "@/assets/tm-logo.png";
+import logoWhite from "@/assets/logos/tm-logo-white.png";
+import logoGreen from "@/assets/logos/tm-logo-green.png";
 import Footer from "@/components/Footer";
 import { ArrowRight, Instagram, Diamond, ChevronDown, Quote, Scissors, Fingerprint, Sparkle, Zap } from "lucide-react";
 
@@ -168,8 +169,20 @@ const HomePage = () => {
             initial={{ opacity: 0, filter: "blur(12px)", scale: 0.92 }}
             animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
             transition={{ duration: 1.4, ease: [0.25, 0.1, 0.25, 1] }}
+            className="relative group"
           >
-            <img src={tmLogo} alt="TM Creation" className="w-24 h-24 md:w-32 md:h-32 rounded-full shadow-luxury mx-auto" />
+            {/* White logo on dark hero background with creative effects */}
+            <div className="relative">
+              <img 
+                src={logoWhite} 
+                alt="TM Creation" 
+                className="h-24 md:h-32 w-24 md:w-32 rounded-full object-cover mx-auto transition-all duration-700 group-hover:scale-110 shadow-2xl"
+              />
+              {/* Beige glow effect */}
+              <div className="absolute inset-0 rounded-full blur-3xl bg-brand-beige opacity-0 group-hover:opacity-30 transition-all duration-700" />
+              {/* Rotating accent ring */}
+              <div className="absolute inset-0 rounded-full border-2 border-brand-beige/20 group-hover:border-brand-beige/50 transition-all duration-700" />
+            </div>
           </motion.div>
 
           <motion.h1

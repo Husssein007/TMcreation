@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,24 +7,24 @@
 @layer base {
   :root {
     --background: 30 15% 97%;
-    --foreground: 30 10% 8%;
+    --foreground: 168 26% 20%;  /* Brand green for text */
 
     --card: 30 20% 95%;
-    --card-foreground: 30 10% 8%;
+    --card-foreground: 168 26% 20%;
 
     --popover: 30 15% 97%;
-    --popover-foreground: 30 10% 8%;
+    --popover-foreground: 168 26% 20%;
 
-    --primary: 30 10% 8%;
+    --primary: 168 26% 20%;  /* Brand green #1F3A34 */
     --primary-foreground: 30 15% 97%;
 
-    --secondary: 30 15% 92%;
-    --secondary-foreground: 30 10% 15%;
+    --secondary: 30 20% 70%;  /* Brand beige #938472 */
+    --secondary-foreground: 168 26% 20%;
 
     --muted: 30 10% 93%;
     --muted-foreground: 30 8% 45%;
 
-    --accent: 38 65% 52%;
+    --accent: 168 26% 20%;  /* Brand green as accent */
     --accent-foreground: 30 15% 97%;
 
     --destructive: 0 84.2% 60.2%;
@@ -54,8 +54,17 @@
     --cream: 30 20% 93%;
     --warm-gray: 30 8% 55%;
 
-    --font-display: 'Cormorant Garamond', serif;
-    --font-body: 'Outfit', sans-serif;
+    --font-display: 'Gadugi', 'Cormorant Garamond', serif;
+    --font-body: 'Gadugi', 'Outfit', sans-serif;
+    --font-brand: 'Gadugi', 'Inter', 'Outfit', sans-serif;
+
+    /* TM Creation Brand Colors (Charte Graphique 2025-2026) */
+    --brand-beige: 147 132 114;        /* #938472 */
+    --brand-green: 31 58 52;           /* #1F3A34 */
+    --brand-beige-light: 168 150 133;  /* Lighter beige */
+    --brand-beige-dark: 122 109 95;    /* Darker beige */
+    --brand-green-light: 44 95 93;     /* Lighter green */
+    --brand-green-dark: 21 38 33;      /* Darker green */
 
     --shadow-luxury: 0 20px 60px -15px hsl(30 10% 8% / 0.15);
     --shadow-card: 0 4px 20px -4px hsl(30 10% 8% / 0.08);
@@ -108,6 +117,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 400; /* Gadugi Regular */
   }
 
   /* Minimum touch targets for mobile */
@@ -132,6 +142,29 @@
   }
   .font-body {
     font-family: var(--font-body);
+  }
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+  
+  /* TM Creation Brand Utilities */
+  .bg-brand-beige {
+    background-color: rgb(var(--brand-beige));
+  }
+  .bg-brand-green {
+    background-color: rgb(var(--brand-green));
+  }
+  .text-brand-beige {
+    color: rgb(var(--brand-beige));
+  }
+  .text-brand-green {
+    color: rgb(var(--brand-green));
+  }
+  .border-brand-beige {
+    border-color: rgb(var(--brand-beige));
+  }
+  .border-brand-green {
+    border-color: rgb(var(--brand-green));
   }
   .text-gold {
     color: hsl(var(--gold));

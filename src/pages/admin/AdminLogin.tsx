@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { Lock, ArrowRight, AlertCircle } from "lucide-react";
 import { motion } from "framer-motion";
-import tmLogo from "@/assets/tm-logo.png";
+import logoWhite from "@/assets/logos/tm-logo-white.png";
 
 const AdminLogin = () => {
   const [username, setUsername] = useState("");
@@ -31,9 +31,17 @@ const AdminLogin = () => {
         className="w-full max-w-sm"
       >
         <div className="text-center mb-10">
-          <img src={tmLogo} alt="TM Creation" className="w-16 h-16 rounded-full mx-auto mb-6 shadow-luxury" />
+          <div className="relative inline-block group">
+            <img 
+              src={logoWhite} 
+              alt="TM Creation" 
+              className="h-16 w-16 rounded-full object-cover mx-auto mb-6 transition-all duration-500 group-hover:scale-105 shadow-xl" 
+            />
+            <div className="absolute inset-0 rounded-full blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
+            <div className="absolute inset-0 rounded-full border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
+          </div>
           <h1 className="font-display text-3xl text-ivory tracking-wider">Admin Portal</h1>
-          <div className="w-12 h-px gradient-gold mx-auto mt-4" />
+          <div className="w-12 h-px bg-gradient-to-r from-transparent via-brand-beige to-transparent mx-auto mt-4" />
           <p className="font-body text-xs tracking-[0.3em] uppercase text-ivory/40 mt-4">TM Creation Management</p>
         </div>
 

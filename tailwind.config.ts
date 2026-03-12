@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Cormorant Garamond", "serif"],
-        body: ["Outfit", "sans-serif"],
+        display: ["Gadugi", "Cormorant Garamond", "serif"],
+        body: ["Gadugi", "Outfit", "sans-serif"],
+        brand: ["Gadugi", "Inter", "Outfit", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -60,6 +61,19 @@ export default {
         ivory: "hsl(var(--ivory))",
         cream: "hsl(var(--cream))",
         "warm-gray": "hsl(var(--warm-gray))",
+        // TM Creation Brand Colors (Charte Graphique 2025-2026)
+        brand: {
+          beige: {
+            DEFAULT: "rgb(var(--brand-beige) / <alpha-value>)",
+            light: "rgb(var(--brand-beige-light) / <alpha-value>)",
+            dark: "rgb(var(--brand-beige-dark) / <alpha-value>)",
+          },
+          green: {
+            DEFAULT: "rgb(var(--brand-green) / <alpha-value>)",
+            light: "rgb(var(--brand-green-light) / <alpha-value>)",
+            dark: "rgb(var(--brand-green-dark) / <alpha-value>)",
+          },
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

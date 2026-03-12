@@ -4,7 +4,9 @@ import { useStore } from "@/context/StoreContext";
 import { useLang, useLocalizedText } from "@/context/LanguageContext";
 import { Menu, X, Instagram, Phone, ArrowRight, MapPin, Minus, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import tmLogo from "@/assets/tm-logo.png";
+import logoBlack from "@/assets/logos/tm-logo-black.png";
+import logoWhite from "@/assets/logos/tm-logo-white.png";
+import logoGreen from "@/assets/logos/tm-logo-green.png";
 
 const Header = () => {
   const [collectionsOpen, setCollectionsOpen] = useState(false);
@@ -59,17 +61,30 @@ const Header = () => {
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between h-14 md:h-[74px]">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
+          {/* Logo - Creative display based on background */}
+          <Link to="/" className="flex items-center gap-3 group relative">
             <div className="relative">
-              <img src={tmLogo} alt="TM Creation" className="w-9 h-9 md:w-10 md:h-10 rounded-full transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 rounded-full border border-gold/0 group-hover:border-gold/40 transition-all duration-500" />
+              {/* Logo with smooth transition between light/dark versions */}
+              <img 
+                src={lightTone ? logoWhite : logoGreen} 
+                alt="TM Creation" 
+                className="h-10 md:h-12 w-10 md:w-12 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
+              />
+              {/* Subtle glow effect on hover */}
+              <div className={`absolute inset-0 rounded-full blur-xl opacity-0 group-hover:opacity-30 transition-all duration-500 ${
+                lightTone ? "bg-brand-beige" : "bg-brand-green"
+              }`} />
             </div>
-            <div className="flex flex-col">
-              <span className={`font-display text-lg md:text-xl font-semibold tracking-[0.08em] leading-tight transition-colors ${lightTone ? "text-ivory" : "text-foreground"}`}>
+            {/* Optional text - hidden on mobile for cleaner look */}
+            <div className="hidden lg:flex flex-col">
+              <span className={`font-brand text-sm tracking-[0.15em] uppercase leading-tight transition-colors ${
+                lightTone ? "text-ivory" : "text-brand-green"
+              }`}>
                 TM Creation
               </span>
-              <span className={`font-body text-[7px] md:text-[8px] tracking-[0.35em] uppercase leading-none hidden sm:block transition-colors ${lightTone ? "text-ivory/60" : "text-muted-foreground"}`}>
+              <span className={`font-body text-[8px] tracking-[0.3em] uppercase leading-none transition-colors ${
+                lightTone ? "text-brand-beige/80" : "text-brand-green/60"
+              }`}>
                 {t("nav.subtitle")}
               </span>
             </div>

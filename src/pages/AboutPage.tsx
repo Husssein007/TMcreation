@@ -3,7 +3,7 @@ import { Instagram, Facebook, Phone, MapPin, Heart, Scissors, Fingerprint, Spark
 import { useRef } from "react";
 import foundersImg from "@/assets/founders.jpg";
 import atelierImg from "@/assets/about-atelier.jpg";
-import tmLogo from "@/assets/tm-logo.png";
+import logoGreen from "@/assets/logos/tm-logo-green.png";
 import Footer from "@/components/Footer";
 import { useLang } from "@/context/LanguageContext";
 
@@ -151,7 +151,15 @@ const AboutPage = () => {
       {/* Showrooms / Contact */}
       <section className="py-16 md:py-24 px-4 md:px-6 bg-background">
         <div className="container mx-auto max-w-3xl text-center">
-          <img src={tmLogo} alt="TM Creation" className="w-20 h-20 mx-auto mb-6 rounded-full" />
+          <div className="relative inline-block group mb-6">
+            <img 
+              src={logoGreen} 
+              alt="TM Creation" 
+              className="h-20 w-20 rounded-full object-cover mx-auto transition-all duration-500 group-hover:scale-105 shadow-lg" 
+            />
+            <div className="absolute inset-0 rounded-full blur-xl bg-brand-green opacity-0 group-hover:opacity-20 transition-all duration-500" />
+            <div className="absolute inset-0 rounded-full border-2 border-brand-green/0 group-hover:border-brand-green/30 transition-all duration-500" />
+          </div>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-3">{t("about.getInTouch")}</h2>
           <p className="font-body text-sm text-muted-foreground mb-10">{t("about.contactSubtitle")}</p>
 

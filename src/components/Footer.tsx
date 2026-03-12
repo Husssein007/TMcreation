@@ -1,4 +1,5 @@
-import tmLogo from "@/assets/tm-logo.png";
+import logoWhite from "@/assets/logos/tm-logo-white.png";
+import logoBeige from "@/assets/logos/tm-logo-white.png"; // Using white for dark background
 import { Instagram, Facebook, Phone, MapPin, Gem } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLang } from "@/context/LanguageContext";
@@ -8,15 +9,26 @@ const Footer = () => {
   const { t } = useLang();
 
   return (
-    <footer className="bg-noir relative">
-      {/* Gold gradient top line */}
-      <div className="h-px gradient-gold" />
+    <footer className="bg-brand-green relative">
+      {/* Brand beige gradient top line */}
+      <div className="h-px bg-gradient-to-r from-transparent via-brand-beige to-transparent" />
 
       <div className="py-12 md:py-16 px-4 md:px-6">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-10">
             <div className="text-center md:text-left">
-              <img src={tmLogo} alt="TM Creation" className="w-16 h-16 mx-auto md:mx-0 mb-4 rounded-full" />
+              {/* White logo on dark background with creative hover effect */}
+              <div className="relative inline-block mx-auto md:mx-0 mb-6 group">
+                <img 
+                  src={logoWhite} 
+                  alt="TM Creation" 
+                  className="h-14 md:h-16 w-14 md:w-16 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
+                />
+                {/* Beige glow on hover */}
+                <div className="absolute inset-0 rounded-full blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
+                {/* Decorative accent ring */}
+                <div className="absolute inset-0 rounded-full border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
+              </div>
               <p className="font-body text-xs text-ivory/50 leading-relaxed max-w-xs mx-auto md:mx-0">
                 {t("footer.description")}
               </p>
