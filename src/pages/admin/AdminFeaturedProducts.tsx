@@ -16,7 +16,7 @@ const emptyProduct = (): FeaturedProduct => ({
 });
 
 const AdminFeaturedProducts = () => {
-  const { featuredProducts, setFeaturedProducts, collections } = useStore();
+  const { featuredProducts, saveFeaturedProducts, collections } = useStore();
   const { lang } = useLang();
 
   const [products, setProducts] = useState<FeaturedProduct[]>([...featuredProducts]);
@@ -48,9 +48,13 @@ const AdminFeaturedProducts = () => {
     setProducts(arr);
   };
 
-  const saveAll = () => {
-    setFeaturedProducts(products);
-    toast.success("Featured products saved");
+  const saveAll = async () => {
+    try {
+      await saveFeaturedProducts(products);
+      toast.success("Featured products saved");
+    } catch (error) {
+      toast.error("Failed to save featured products");
+    }
   };
 
   const editing = products.find((p) => p.id === editingId);

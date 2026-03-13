@@ -43,6 +43,8 @@ interface StoreContextType {
   addCollection: (collection: Collection) => Promise<void>;
   updateCollection: (id: string, updates: Partial<Collection>) => Promise<void>;
   deleteCollection: (id: string) => Promise<void>;
+  saveHeroConfig: (config: HeroConfig) => Promise<void>;
+  saveFeaturedProducts: (products: FeaturedProduct[]) => Promise<void>;
 }
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -89,13 +91,17 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
         }));
         setCollections(transformedCollections);
       } else {
-        // If no data in Supabase, use default collections
-        setCollections(defaultCollections);
+        // No collections in database - set empty array
+        setCollections([]);
       }
     } catch (error) {
       console.error('Error loading collections:', error);
-      // Fallback to default collections on error
-      setCollections(defaultCollections);
+      // On error, try to use cached data or show empty
+      // Only use default collections on first load if database is completely unavailable
+      if (collections.length === 0) {
+        console.warn('Database unavailable, using default collections as fallback');
+        setCollections(defaultCollections);
+      }
     }
   };
 
@@ -172,24 +178,177 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
   // Delete collection from Supabase
   const deleteCollection = async (id: string) => {
     try {
+      console.log('Attempting to delete collection with ID:', id);
+      
       const { error } = await supabase
         .from('collections')
         .delete()
         .eq('id', id);
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase delete error:', error);
+        throw error;
+      }
 
       await loadCollections(); // Reload to get fresh data
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error deleting collection:', error);
+      
+      // Provide more helpful error message
+      if (error.message?.includes('invalid input syntax for type uuid')) {
+        throw new Error('Invalid collection ID format. Please refresh the page and try again.');
+      }
+      
       throw error;
     }
   };
 
-  // Initialize: Load collections on mount
+  // Load hero config from Supabase
+  const loadHeroConfig = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('hero_config')
+        .select('*')
+        .limit(1)
+        .single();
+
+      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
+        throw error;
+      }
+
+      if (data) {
+        setHeroConfig({
+          title: data.title,
+          tagline: {
+            fr: data.tagline_fr || '',
+            en: data.tagline_en || ''
+          },
+          quote: {
+            fr: data.quote_fr || '',
+            en: data.quote_en || ''
+          },
+          imageUrl: data.image_url || ''
+        });
+      }
+    } catch (error) {
+      console.error('Error loading hero config:', error);
+    }
+  };
+
+  // Save hero config to Supabase
+  const saveHeroConfig = async (config: HeroConfig) => {
+    try {
+      // Check if hero config exists
+      const { data: existing } = await supabase
+        .from('hero_config')
+        .select('id')
+        .limit(1)
+        .single();
+
+      const heroData = {
+        title: config.title,
+        tagline_fr: config.tagline.fr,
+        tagline_en: config.tagline.en,
+        quote_fr: config.quote.fr,
+        quote_en: config.quote.en,
+        image_url: config.imageUrl
+      };
+
+      if (existing) {
+        // Update existing
+        const { error } = await supabase
+          .from('hero_config')
+          .update(heroData)
+          .eq('id', existing.id);
+
+        if (error) throw error;
+      } else {
+        // Insert new
+        const { error } = await supabase
+          .from('hero_config')
+          .insert([heroData]);
+
+        if (error) throw error;
+      }
+
+      setHeroConfig(config);
+    } catch (error) {
+      console.error('Error saving hero config:', error);
+      throw error;
+    }
+  };
+
+  // Load featured products from Supabase
+  const loadFeaturedProducts = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('featured_products')
+        .select('*')
+        .order('created_at', { ascending: true });
+
+      if (error) throw error;
+
+      if (data && data.length > 0) {
+        const transformedProducts = data.map((item: any) => ({
+          id: item.id,
+          name: item.name,
+          description: {
+            fr: item.description_fr || '',
+            en: item.description_en || ''
+          },
+          image: item.image || '',
+          collectionSlug: item.collection_slug || '',
+          price: item.price || ''
+        }));
+        setFeaturedProducts(transformedProducts);
+      }
+    } catch (error) {
+      console.error('Error loading featured products:', error);
+    }
+  };
+
+  // Save featured products to Supabase
+  const saveFeaturedProducts = async (products: FeaturedProduct[]) => {
+    try {
+      // Delete all existing products
+      const { error: deleteError } = await supabase
+        .from('featured_products')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000'); // Delete all
+
+      if (deleteError) throw deleteError;
+
+      // Insert new products
+      if (products.length > 0) {
+        const productsData = products.map(p => ({
+          name: p.name,
+          description_fr: p.description.fr,
+          description_en: p.description.en,
+          image: p.image,
+          collection_slug: p.collectionSlug,
+          price: p.price
+        }));
+
+        const { error: insertError } = await supabase
+          .from('featured_products')
+          .insert(productsData);
+
+        if (insertError) throw insertError;
+      }
+
+      setFeaturedProducts(products);
+    } catch (error) {
+      console.error('Error saving featured products:', error);
+      throw error;
+    }
+  };
+
+  // Initialize: Load all data on mount
   useEffect(() => {
     if (!isInitialized) {
       loadCollections();
+      loadHeroConfig();
+      loadFeaturedProducts();
       setIsInitialized(true);
     }
   }, [isInitialized]);
@@ -206,7 +365,9 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
       loadCollections,
       addCollection,
       updateCollection,
-      deleteCollection
+      deleteCollection,
+      saveHeroConfig,
+      saveFeaturedProducts
     }}>
       {children}
     </StoreContext.Provider>

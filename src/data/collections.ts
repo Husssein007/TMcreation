@@ -29,7 +29,7 @@ export interface Collection {
 
 export const defaultCollections: Collection[] = [
   {
-    id: "1",
+    id: "550e8400-e29b-41d4-a716-446655440001",
     slug: "soltana",
     name: "Soltana",
     tagline: { fr: "La Reine en Vous", en: "The Queen Within" },
@@ -51,7 +51,7 @@ export const defaultCollections: Collection[] = [
     pieceCount: 12,
   },
   {
-    id: "2",
+    id: "550e8400-e29b-41d4-a716-446655440002",
     slug: "ramadan",
     name: "Ramadan",
     tagline: { fr: "Élégance Lumineuse", en: "Luminous Elegance" },
@@ -72,7 +72,7 @@ export const defaultCollections: Collection[] = [
     pieceCount: 8,
   },
   {
-    id: "3",
+    id: "550e8400-e29b-41d4-a716-446655440003",
     slug: "sahara",
     name: "Sahara",
     tagline: { fr: "Rêves du Désert", en: "Desert Dreams" },
@@ -93,7 +93,7 @@ export const defaultCollections: Collection[] = [
     pieceCount: 10,
   },
   {
-    id: "4",
+    id: "550e8400-e29b-41d4-a716-446655440004",
     slug: "nuit",
     name: "Nuit",
     tagline: { fr: "Après la Tombée du Jour", en: "After Dark" },
@@ -114,7 +114,7 @@ export const defaultCollections: Collection[] = [
     pieceCount: 6,
   },
   {
-    id: "5",
+    id: "550e8400-e29b-41d4-a716-446655440005",
     slug: "a-la-une",
     name: "À La Une",
     tagline: { fr: "Chic Sans Effort", en: "Effortless Chic" },

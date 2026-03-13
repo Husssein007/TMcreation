@@ -7,14 +7,14 @@ import { toast } from "sonner";
 import { motion } from "framer-motion";
 
 const AdminCollections = () => {
-  const { collections, setCollections } = useStore();
+  const { collections, addCollection, deleteCollection } = useStore();
   const lt = useLocalizedText();
 
-  const addCollection = () => {
-    const newId = Date.now().toString();
+  const handleAddCollection = async () => {
+    const newId = crypto.randomUUID();
     const newCollection: Collection = {
       id: newId,
-      slug: `new-collection-${newId}`,
+      slug: `new-collection-${Date.now()}`,
       name: "New Collection",
       tagline: { fr: "Votre slogan ici", en: "Your tagline here" },
       description: { fr: "Décrivez cette collection...", en: "Describe this collection..." },
@@ -30,14 +30,24 @@ const AdminCollections = () => {
       featured: false,
       pieceCount: 0,
     };
-    setCollections((prev) => [...prev, newCollection]);
-    toast.success("New collection created");
+    
+    try {
+      await addCollection(newCollection);
+      toast.success("New collection created");
+    } catch (error) {
+      toast.error("Failed to create collection");
+    }
   };
 
-  const deleteCollection = (id: string, name: string) => {
+  const handleDeleteCollection = async (id: string, name: string) => {
     if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
-    setCollections((prev) => prev.filter((c) => c.id !== id));
-    toast.success(`"${name}" deleted`);
+    
+    try {
+      await deleteCollection(id);
+      toast.success(`"${name}" deleted`);
+    } catch (error) {
+      toast.error("Failed to delete collection");
+    }
   };
 
   return (
@@ -51,7 +61,7 @@ const AdminCollections = () => {
           <div className="w-16 h-px gradient-gold mt-4" />
         </div>
         <button
-          onClick={addCollection}
+          onClick={handleAddCollection}
           className="flex items-center gap-2 px-5 py-3 bg-accent text-accent-foreground font-body text-xs tracking-[0.15em] uppercase hover:opacity-90 transition-opacity rounded-sm"
         >
           <Plus size={14} />
@@ -114,7 +124,7 @@ const AdminCollections = () => {
                   <Pencil size={14} />
                 </Link>
                 <button
-                  onClick={() => deleteCollection(collection.id, collection.name)}
+                  onClick={() => handleDeleteCollection(collection.id, collection.name)}
                   className="p-2 text-muted-foreground hover:text-red-400 transition-colors"
                   title="Delete"
                 >

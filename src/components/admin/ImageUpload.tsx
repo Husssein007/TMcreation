@@ -1,5 +1,6 @@
 import { useRef, useState, useCallback } from "react";
-import { Upload, X, ImageIcon, AlertCircle } from "lucide-react";
+import { Upload, X, ImageIcon, AlertCircle, Loader2 } from "lucide-react";
+import { uploadImage } from "@/lib/uploadImage";
 
 interface ImageUploadProps {
   value: string;
@@ -10,6 +11,8 @@ interface ImageUploadProps {
   label?: string;
   /** Brief hint shown below the upload area */
   hint?: string;
+  /** Use Supabase Storage instead of base64 */
+  useStorage?: boolean;
 }
 
 const ImageUpload = ({
@@ -20,10 +23,13 @@ const ImageUpload = ({
   aspectRatio,
   label,
   hint,
+  useStorage = true, // Default to true for production
 }: ImageUploadProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploadedRes, setUploadedRes] = useState<{ w: number; h: number } | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const resolutionText =
     recommendedWidth && recommendedHeight
@@ -33,22 +39,50 @@ const ImageUpload = ({
         : null;
 
   const handleFile = useCallback(
-    (file: File) => {
-      if (!file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const dataUrl = e.target?.result as string;
-        // Read actual dimensions
-        const img = new Image();
-        img.onload = () => {
-          setUploadedRes({ w: img.naturalWidth, h: img.naturalHeight });
+    async (file: File) => {
+      if (!file.type.startsWith("image/")) {
+        setError("Please upload an image file");
+        return;
+      }
+
+      setError(null);
+
+      if (useStorage) {
+        // Upload to Supabase Storage
+        setUploading(true);
+        try {
+          const publicUrl = await uploadImage(file);
+          
+          // Read dimensions
+          const img = new Image();
+          img.onload = () => {
+            setUploadedRes({ w: img.naturalWidth, h: img.naturalHeight });
+          };
+          img.src = publicUrl;
+          
+          onChange(publicUrl);
+        } catch (err) {
+          console.log('ImgBB upload error:', error)
+          setError("Upload failed. Please try again.")
+        } finally {
+          setUploading(false);
+        }
+      } else {
+        // Use base64 (for local development)
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target?.result as string;
+          const img = new Image();
+          img.onload = () => {
+            setUploadedRes({ w: img.naturalWidth, h: img.naturalHeight });
+          };
+          img.src = dataUrl;
+          onChange(dataUrl);
         };
-        img.src = dataUrl;
-        onChange(dataUrl);
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      }
     },
-    [onChange],
+    [onChange, useStorage],
   );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -94,14 +128,14 @@ const ImageUpload = ({
         }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
-        onClick={() => inputRef.current?.click()}
+        onClick={() => !uploading && inputRef.current?.click()}
         className={`relative cursor-pointer border-2 border-dashed rounded-sm transition-all duration-200 ${
           dragOver
             ? "border-accent bg-accent/5"
             : value
               ? "border-border hover:border-accent/40"
               : "border-border hover:border-accent/30 bg-secondary/20"
-        }`}
+        } ${uploading ? 'opacity-50 cursor-wait' : ''}`}
       >
         <input
           ref={inputRef}
@@ -109,9 +143,17 @@ const ImageUpload = ({
           accept="image/*"
           onChange={handleInputChange}
           className="hidden"
+          disabled={uploading}
         />
 
-        {value ? (
+        {uploading ? (
+          <div className="flex flex-col items-center justify-center py-10 px-4">
+            <Loader2 size={24} className="text-accent animate-spin mb-3" />
+            <p className="font-body text-xs text-muted-foreground">
+              Uploading to ImgBB (free)...
+            </p>
+          </div>
+        ) : value ? (
           <div className="relative group">
             <img
               src={value}
@@ -156,8 +198,16 @@ const ImageUpload = ({
         )}
       </div>
 
+      {/* Error message */}
+      {error && (
+        <div className="mt-2 flex items-center gap-2 text-red-500">
+          <AlertCircle size={12} />
+          <span className="font-body text-[10px]">{error}</span>
+        </div>
+      )}
+
       {/* Uploaded image resolution info */}
-      {uploadedRes && (
+      {uploadedRes && !error && (
         <div className="mt-2 flex items-center gap-2">
           <span className="font-body text-[10px] text-muted-foreground">
             Uploaded: {uploadedRes.w} × {uploadedRes.h}px

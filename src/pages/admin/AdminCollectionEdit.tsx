@@ -13,7 +13,7 @@ const sectionTypes: CollectionSection["type"][] = ["hero", "text-block", "image-
 const AdminCollectionEdit = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { collections, setCollections } = useStore();
+  const { collections, updateCollection } = useStore();
   const { lang } = useLang();
 
   const collection = collections.find((c) => c.id === id);
@@ -78,9 +78,13 @@ const AdminCollectionEdit = () => {
     updateField("galleryImages", form.galleryImages.filter((_, i) => i !== idx));
   };
 
-  const save = () => {
-    setCollections((prev) => prev.map((c) => (c.id === form.id ? form : c)));
-    toast.success(`"${form.name}" saved`);
+  const save = async () => {
+    try {
+      await updateCollection(form.id, form);
+      toast.success(`"${form.name}" saved`);
+    } catch (error) {
+      toast.error("Failed to save collection");
+    }
   };
 
   return (

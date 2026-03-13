@@ -5,9 +5,10 @@ import { Save, GripVertical, Star, StarOff, ArrowUp, ArrowDown, Image, Type } fr
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import ImageUpload from "@/components/admin/ImageUpload";
+import { supabase } from "@/lib/supabase";
 
 const AdminHomeConfig = () => {
-  const { collections, setCollections, heroConfig, setHeroConfig } = useStore();
+  const { collections, setCollections, heroConfig, setHeroConfig, saveHeroConfig } = useStore();
   const { lang } = useLang();
 
   const [heroForm, setHeroForm] = useState({ ...heroConfig });
@@ -19,9 +20,13 @@ const AdminHomeConfig = () => {
     })
   );
 
-  const saveHero = () => {
-    setHeroConfig(heroForm);
-    toast.success("Hero section updated");
+  const saveHero = async () => {
+    try {
+      await saveHeroConfig(heroForm);
+      toast.success("Hero section updated");
+    } catch (error) {
+      toast.error("Failed to save hero section");
+    }
   };
 
   const moveCollection = (index: number, direction: "up" | "down") => {
@@ -33,13 +38,29 @@ const AdminHomeConfig = () => {
     setCollections(newOrder);
   };
 
-  const toggleFeatured = (id: string) => {
+  const toggleFeatured = async (id: string) => {
     const updated = orderedCollections.map((c) =>
       c.id === id ? { ...c, featured: !c.featured } : c
     );
     setOrderedCollections(updated);
     setCollections(updated);
-    toast.success("Collection updated");
+    
+    // Update in Supabase
+    const collection = updated.find(c => c.id === id);
+    if (collection) {
+      try {
+        const { error } = await supabase
+          .from('collections')
+          .update({ featured: collection.featured })
+          .eq('id', id);
+        
+        if (error) throw error;
+        toast.success("Collection updated");
+      } catch (error) {
+        console.error('Error updating collection:', error);
+        toast.error("Failed to update collection");
+      }
+    }
   };
 
   return (
