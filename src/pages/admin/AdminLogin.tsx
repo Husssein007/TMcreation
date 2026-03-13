@@ -35,10 +35,10 @@ const AdminLogin = () => {
             <img 
               src={logoWhite} 
               alt="TM Creation" 
-              className="h-16 w-16 rounded-full object-cover mx-auto mb-6 transition-all duration-500 group-hover:scale-105 shadow-xl" 
+              className="h-16 w-auto object-contain mx-auto mb-6 transition-all duration-500 group-hover:scale-105" 
             />
-            <div className="absolute inset-0 rounded-full blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
-            <div className="absolute inset-0 rounded-full border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
+            <div className="absolute inset-0 blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
+            <div className="absolute inset-0 border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
           </div>
           <h1 className="font-display text-3xl text-ivory tracking-wider">Admin Portal</h1>
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-brand-beige to-transparent mx-auto mt-4" />

@@ -27,7 +27,7 @@ const AdminLayout = () => {
             <img 
               src={logoGreen} 
               alt="TM" 
-              className="h-9 w-9 rounded-full object-cover transition-transform duration-300 hover:scale-110 shadow-md" 
+              className="h-9 w-auto object-contain transition-transform duration-300 hover:scale-110" 
             />
             <div>
               <p className="font-display text-base text-foreground">TM Creation</p>

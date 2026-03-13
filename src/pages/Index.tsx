@@ -141,7 +141,7 @@ const HomePage = () => {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroScale = useTransform(heroScroll, [0, 1], [1, 1.15]);
+  const heroScale = useTransform(heroScroll, [0, 1], [1, 1.03]);
   const heroOpacity = useTransform(heroScroll, [0, 0.8], [1, 0]);
 
   /* Mouse parallax for hero text */
@@ -159,56 +159,63 @@ const HomePage = () => {
   return (
     <main className="overflow-x-hidden">
       {/* Hero */}
-      <section ref={heroRef} className="relative h-[100svh] overflow-hidden" onMouseMove={handleHeroMouseMove}>
-        <motion.img src={heroConfig.imageUrl || heroBanner} alt="TM Creation hero" style={{ scale: heroScale }} className="absolute inset-0 w-full h-full object-cover origin-center" />
-        <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-noir/10" />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 50%, hsl(var(--noir) / 0.5) 100%)" }} />
+      <section ref={heroRef} className="relative min-h-[110svh] overflow-hidden" onMouseMove={handleHeroMouseMove}>
+        {/* Hero background — full-width cover, position tuned to frame the portrait image better */}
+        <motion.img
+          src={heroConfig.imageUrl || heroBanner}
+          alt="TM Creation hero"
+          style={{ scale: heroScale, objectPosition: "center 38%" }}
+          className="absolute inset-0 w-full h-full object-cover origin-center"
+        />
+        {/* Subtle flat overlay ~25% for readability without drowning the image */}
+        <div className="absolute inset-0 bg-noir/25" />
+        {/* Soft bottom gradient for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-noir/40 via-transparent to-transparent" />
+        {/* Gentle vignette for premium framing */}
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 60%, hsl(var(--noir) / 0.30) 100%)" }} />
 
         <motion.div style={{ opacity: heroOpacity, x: textX, y: textY }} className="relative z-10 h-full flex flex-col items-center justify-center px-4 md:px-6 text-center">
+          {/* Logo */}
           <motion.div
             initial={{ opacity: 0, filter: "blur(12px)", scale: 0.92 }}
             animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
             transition={{ duration: 1.4, ease: [0.25, 0.1, 0.25, 1] }}
-            className="relative group"
           >
-            {/* White logo on dark hero background with creative effects */}
-            <div className="relative">
-              <img 
-                src={logoWhite} 
-                alt="TM Creation" 
-                className="h-24 md:h-32 w-24 md:w-32 rounded-full object-cover mx-auto transition-all duration-700 group-hover:scale-110 shadow-2xl"
-              />
-              {/* Beige glow effect */}
-              <div className="absolute inset-0 rounded-full blur-3xl bg-brand-beige opacity-0 group-hover:opacity-30 transition-all duration-700" />
-              {/* Rotating accent ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-brand-beige/20 group-hover:border-brand-beige/50 transition-all duration-700" />
-            </div>
+            <img 
+              src={logoWhite} 
+              alt="TM Creation" 
+              className="h-20 md:h-24 w-auto object-contain mx-auto"
+            />
           </motion.div>
 
+          {/* Title */}
           <motion.h1
             initial={{ opacity: 0, filter: "blur(8px)", y: 30 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-light text-ivory tracking-wider mt-8"
+            className="font-display text-4xl md:text-6xl lg:text-7xl font-light text-ivory tracking-[0.08em] mt-6"
           >
             {heroConfig.title}
           </motion.h1>
 
-          <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, delay: 0.8 }} className="w-24 md:w-32 h-px gradient-gold mt-5 md:mt-6" />
+          {/* Gold divider */}
+          <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, delay: 0.8 }} className="w-16 md:w-24 h-px gradient-gold mt-5" />
 
+          {/* Tagline */}
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}
-            className="font-body text-[10px] md:text-sm tracking-[0.4em] uppercase text-ivory/50 mt-4 md:mt-5">
+            className="font-body text-[10px] md:text-xs tracking-[0.35em] uppercase text-ivory/60 mt-4">
             {lt(heroConfig.tagline)}
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.3 }} className="flex flex-col sm:flex-row gap-3 mt-10 md:mt-12">
+          {/* CTA Buttons */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.3 }} className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
             <Link to="/about"
-              className="shimmer-btn group px-8 md:px-10 py-3.5 border border-gold/30 text-ivory font-body text-[10px] md:text-xs tracking-[0.3em] uppercase hover:bg-gold hover:text-noir transition-all duration-500 flex items-center gap-3">
+              className="shimmer-btn group px-8 md:px-10 py-3 border border-ivory/20 text-ivory font-body text-[10px] md:text-xs tracking-[0.3em] uppercase hover:bg-ivory hover:text-noir transition-all duration-500 flex items-center justify-center gap-3">
               {t("home.ourMaison")}
               <ArrowRight size={14} className="transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
             <a href="https://www.instagram.com/tm.creation_" target="_blank" rel="noopener noreferrer"
-              className="shimmer-btn group px-8 md:px-10 py-3.5 bg-ivory/5 backdrop-blur-md border border-ivory/10 text-ivory font-body text-[10px] md:text-xs tracking-[0.3em] uppercase hover:bg-ivory hover:text-noir transition-all duration-500 flex items-center justify-center gap-3">
+              className="shimmer-btn group px-8 md:px-10 py-3 bg-ivory/5 backdrop-blur-md border border-ivory/10 text-ivory font-body text-[10px] md:text-xs tracking-[0.3em] uppercase hover:bg-ivory hover:text-noir transition-all duration-500 flex items-center justify-center gap-3">
               <Instagram size={14} />
               {t("home.atelier")}
             </a>

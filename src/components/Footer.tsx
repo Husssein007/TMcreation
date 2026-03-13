@@ -22,12 +22,12 @@ const Footer = () => {
                 <img 
                   src={logoWhite} 
                   alt="TM Creation" 
-                  className="h-14 md:h-16 w-14 md:w-16 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
+                  className="h-14 md:h-16 w-auto object-contain transition-all duration-500 group-hover:scale-105"
                 />
                 {/* Beige glow on hover */}
-                <div className="absolute inset-0 rounded-full blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
+                <div className="absolute inset-0 blur-2xl bg-brand-beige opacity-0 group-hover:opacity-20 transition-all duration-500" />
                 {/* Decorative accent ring */}
-                <div className="absolute inset-0 rounded-full border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
+                <div className="absolute inset-0 border-2 border-brand-beige/0 group-hover:border-brand-beige/40 transition-all duration-500" />
               </div>
               <p className="font-body text-xs text-ivory/50 leading-relaxed max-w-xs mx-auto md:mx-0">
                 {t("footer.description")}

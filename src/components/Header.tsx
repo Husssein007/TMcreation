@@ -68,10 +68,10 @@ const Header = () => {
               <img 
                 src={lightTone ? logoWhite : logoGreen} 
                 alt="TM Creation" 
-                className="h-10 md:h-12 w-10 md:w-12 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
+                className="h-10 md:h-12 w-auto object-contain transition-all duration-500 group-hover:scale-105"
               />
               {/* Subtle glow effect on hover */}
-              <div className={`absolute inset-0 rounded-full blur-xl opacity-0 group-hover:opacity-30 transition-all duration-500 ${
+              <div className={`absolute inset-0 blur-xl opacity-0 group-hover:opacity-30 transition-all duration-500 ${
                 lightTone ? "bg-brand-beige" : "bg-brand-green"
               }`} />
             </div>

@@ -155,10 +155,10 @@ const AboutPage = () => {
             <img 
               src={logoGreen} 
               alt="TM Creation" 
-              className="h-20 w-20 rounded-full object-cover mx-auto transition-all duration-500 group-hover:scale-105 shadow-lg" 
+              className="h-20 w-auto object-contain mx-auto transition-all duration-500 group-hover:scale-105" 
             />
-            <div className="absolute inset-0 rounded-full blur-xl bg-brand-green opacity-0 group-hover:opacity-20 transition-all duration-500" />
-            <div className="absolute inset-0 rounded-full border-2 border-brand-green/0 group-hover:border-brand-green/30 transition-all duration-500" />
+            <div className="absolute inset-0 blur-xl bg-brand-green opacity-0 group-hover:opacity-20 transition-all duration-500" />
+            <div className="absolute inset-0 border-2 border-brand-green/0 group-hover:border-brand-green/30 transition-all duration-500" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl text-foreground mb-3">{t("about.getInTouch")}</h2>
           <p className="font-body text-sm text-muted-foreground mb-10">{t("about.contactSubtitle")}</p>
